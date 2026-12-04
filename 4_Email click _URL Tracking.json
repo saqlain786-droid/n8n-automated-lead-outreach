@@ -1,0 +1,95 @@
+{
+  "name": "4:Email click /URL Tracking",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "track/click",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c6772542-9432-4e68-b1bc-eea0811dc85e",
+      "name": "Webhook",
+      "webhookId": "62e0893f-fdec-421c-b04a-f2f5678a413e"
+    },
+    {
+      "parameters": {
+        "respondWith": "redirect",
+        "redirectURL": "={{ $('Webhook').item.json.query.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        400,
+        0
+      ],
+      "id": "cc11180a-1e9a-4f5d-bffa-cb1569aaa501",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO email_engagement\n    (lead_id, event_type, clicked_url, ip_address, user_agent)\nVALUES\n    (\n        {{ $json.query.lead_id }},\n        'click',\n        '{{ $json.query.url }}',\n        '{{ $json.headers[\"x-real-ip\"] || \"\" }}',\n        '{{ $json.headers[\"user-agent\"] || \"\" }}'\n    );",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "00b6944f-f4c5-479e-bebf-0a5e2f2a2864",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "mySql": {
+          "id": "Nm7sqsaH8PHlrzQF",
+          "name": "MySQL account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d3ecfd24-8c6c-4928-ae5b-2fe50987eae9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0bc10d91b1b7cd5e55fd31e969206bdd154ed8698712bd6e803c1f1bfd583f32"
+  },
+  "id": "fVQ6LlY4A3cJd2fB",
+  "tags": []
+}

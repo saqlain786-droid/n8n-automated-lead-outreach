@@ -1,0 +1,98 @@
+{
+  "name": "3:engagement report/sync",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dbf15ee1-d265-4be9-804f-5cfeb46a0e3c",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id,\n    lead_id,\n    event_type,\n    clicked_url,\n    ip_address,\n    user_agent,\n    CONVERT_TZ(created_at, '+00:00', '+05:30') AS created_at\nFROM email_engagement\nORDER BY created_at DESC;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "140ce339-9899-4218-9f62-cc172edeee8e",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "mySql": {
+          "id": "Nm7sqsaH8PHlrzQF",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ba2b43ca-5bdd-41a4-b65a-200d3f724984",
+      "name": "Convert to File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f54cb8a4-da0e-4be0-a607-dad7f504eae7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0bc10d91b1b7cd5e55fd31e969206bdd154ed8698712bd6e803c1f1bfd583f32"
+  },
+  "id": "QIJDfsUGwIe32nCn",
+  "tags": []
+}

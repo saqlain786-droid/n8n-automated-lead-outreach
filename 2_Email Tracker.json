@@ -1,0 +1,95 @@
+{
+  "name": "2:Email Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "track/open",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a843f2a6-e9b9-438c-922f-05168eef57b3",
+      "name": "Webhook",
+      "webhookId": "06b8f471-e379-4a33-b5fd-3fd5f497c36b"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "OK - email open tracked",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        432,
+        0
+      ],
+      "id": "16eaa1c6-9189-4f1d-8560-a3b2a4421f7a",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO email_engagement\n    (lead_id, event_type, ip_address, user_agent)\nVALUES\n    (\n        {{ $json.query.lead_id }},\n        'open',\n        '{{ $json.headers[\"x-real-ip\"] || \"\" }}',\n        '{{ $json.headers[\"user-agent\"] || \"\" }}'\n    );",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6e129b2c-41b4-428f-b9dd-5b3aa657e17c",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "mySql": {
+          "id": "Nm7sqsaH8PHlrzQF",
+          "name": "MySQL account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2c14fc24-f1bf-4aa2-ae86-a5c09fcd0ad7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0bc10d91b1b7cd5e55fd31e969206bdd154ed8698712bd6e803c1f1bfd583f32"
+  },
+  "id": "qhmHpmpAL18W0K8c",
+  "tags": []
+}

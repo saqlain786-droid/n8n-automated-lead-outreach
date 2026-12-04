@@ -1,0 +1,423 @@
+{
+  "name": "1:Veloit Lead Outreach",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -16
+      ],
+      "id": "c2af0d41-2296-4609-9c5f-a43875e8012b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fromEmail": "Veloit AI <neel@veloit.in>",
+        "toEmail": "=To: {{$json[\"Email\"]}}",
+        "subject": "=Transform Your Business with AI & Automation",
+        "html": "=<img src=\"https://veloit.ai/img/Email/veloit-banner.webp\"\n     alt=\"Veloit Technologies - Our Services\"\n     width=\"600\"\n     style=\"width:100%; max-width:600px; height:auto; display:block; margin-bottom:20px; border:0;\" />\n<p>Dear Sir/Madam,</p>\n<p>\nVeloit Technologies Pvt. Ltd. helps businesses unlock growth through AI-powered software, automation, and enterprise digital solutions. We build secure, scalable, and intelligent systems that streamline operations, improve productivity, and accelerate digital transformation.\n</p>\n<h3>Our Expertise</h3>\n<ul>\n<li>AI B2B SaaS Products</li>\n<li>Enterprise Digital Solutions</li>\n<li>Enterprise Process Automation</li>\n<li>AI Agents &amp; Intelligent Workflows</li>\n<li>Data Analytics &amp; Business Intelligence</li>\n</ul>\n<p>\nWhether you're looking to automate business processes, develop custom software, integrate AI into your operations, or gain actionable insights from your data, our team delivers solutions tailored to your business needs.\n</p>\n<p>\nWe'd be delighted to discuss how Veloit can help your organization innovate and scale.\n</p>\n<p>\nRegards,<br><br>\n<b>Team Veloit Technologies Pvt. Ltd.</b><br>\n📧 info@veloit.in<br>\n🌐 <a href=\"https://n8n.veloit.in/webhook/track/click?lead_id={{$json['Lead ID']}}&amp;url=https%3A%2F%2Fwww.veloit.ai\">\nhttps://www.veloit.ai\n</a><br>\n📞 +91 9967454932\n</p>\n<!-- Email open tracking pixel -->\n<img src=\"https://n8n.veloit.in/webhook/track/open?lead_id={{$json['Lead ID']}}\"\n     width=\"1\"\n     height=\"1\"\n     style=\"display:none;\"\n     alt=\"\" />",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        256,
+        -16
+      ],
+      "id": "3b799665-f90f-4b0a-9589-e6f9136b8f0d",
+      "name": "Send an Email",
+      "webhookId": "5eabc93a-7a70-4cb2-b4f8-0e003ebdf8f3",
+      "credentials": {
+        "smtp": {
+          "id": "sWqw4yL55wrDbncW",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74",
+          "mode": "list",
+          "cachedResultName": "veloit_mails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 827656139,
+          "mode": "list",
+          "cachedResultName": "Email Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74/edit#gid=827656139"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -352,
+        -16
+      ],
+      "id": "4895fe6a-31d2-48b8-b7b2-a97900934d89",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "oTNCKZAfx3jK8A4g",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74",
+          "mode": "list",
+          "cachedResultName": "veloit_mails",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 827656139,
+          "mode": "list",
+          "cachedResultName": "Email Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7w15-Gw5CwuH-DPx5nro26WxSrmgiyFv5Jfy6pla74/edit#gid=827656139"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $('Filter').item.json[\"Lead ID\"] }}",
+            "Email Sent": "Yes"
+          },
+          "matchingColumns": [
+            "Lead ID"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Contact Person",
+              "displayName": "Contact Person",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Additional Emails",
+              "displayName": "Additional Emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email Sent",
+              "displayName": "Email Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Sheet",
+              "displayName": "Source Sheet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "f",
+              "displayName": "f",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Day",
+              "displayName": "Day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Source",
+              "displayName": "Lead Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Sr No",
+              "displayName": "Sr No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status 1",
+              "displayName": "Status 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Column 11",
+              "displayName": "Column 11",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Column 12",
+              "displayName": "Column 12",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "3882b22b-5ead-4f97-b557-66ad909c9f39",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "oTNCKZAfx3jK8A4g",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "acc39785-13d0-40fe-a1df-a25afe08b988",
+              "leftValue": "={{ $json['Email Sent'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "abbcdfd7-0028-4c7e-aea0-559eacca3323",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -176,
+        -16
+      ],
+      "id": "16b9f27e-afe2-4337-a107-8b81510c7a6f",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "maxItems": 21
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        48,
+        -16
+      ],
+      "id": "527cdcac-a00b-41b6-9f23-c831af2d70f4",
+      "name": "Limit"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "d4b41880-921d-4079-a6c4-d2ab4d0877dd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0bc10d91b1b7cd5e55fd31e969206bdd154ed8698712bd6e803c1f1bfd583f32"
+  },
+  "id": "XziRRfb4b4H17kiR",
+  "tags": []
+}
